@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex justify-between items-center mb-3">
-      <span class="font-bold">{{ model.value.name }}</span>
+      <span class="font-bold">{{ model.name }}</span>
       <div class="flex">
         <button @click="deletecustomer" class="px-6 py-1 mx-1 text-white bg-red-500 rounded-xl">
           حذف
@@ -42,13 +42,17 @@
     <!-- الفورم -->
     <section  class="bg-white border-blue-500/50 border rounded-xl shadow p-6">
       <div class="border w-fit mx-auto p-8 border-blue-500 mb-5 rounded-2xl">
+          <img
+            v-if="model.image"
+            :src="model.image"
+            class="mx-auto size-30  rounded-full object-cover mb-5  "
+          />
         <label for="image"
           >اسحب الصوره هنا او انقر
           <label for="image" class="text-blue-500 font-bold cursor-pointer"
             >للتصفح</label
-          ></label
-        >
-        <input type="file" name="image" class="hidden" id="image" />
+          ></label>
+        <input type="file" @input="onfilechange" name="image" class="hidden" id="image" />
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <!-- حقل الاسم -->
@@ -56,10 +60,11 @@
           <label class="block text-sm font-medium text-gray-700 mb-1"
             >اسم العميل</label
           >
+          
           <input
             type="text"
             placeholder="محمد سعد"
-            v-model="model.value.name"
+            v-model="model.name"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
           />
         </div>
@@ -71,16 +76,16 @@
           >
           <div class="flex">
             <select
-            v-model="model.value.phoneCode"
+            v-model="model.phoneCode"
               class="border rounded-r-xl border-gray-200 px-3 py-2 bg-gray-50"
             >
-              <option>+966</option>
-              <option>+20</option>
+              <option value="+966">+966</option>
+              <option value="+20">+20</option>
             </select>
             <input
               type="tel"
               placeholder="5X XXX XXXX"
-            v-model="model.value.phoneNumber"
+            v-model="model.phoneNumber"
               class="w-full border border-gray-200 rounded-l-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
             />
           </div>
@@ -94,7 +99,7 @@
             <input
               type="email"
               placeholder="كلمه السر "
-              v-model="model.value.password"
+              v-model="model.password"
               class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
             />
             <div class="icon flex gap-1 absolute top-2 left-2">
@@ -141,7 +146,7 @@
           >
           <input
             type="email"
-            v-model="model.value.email"
+            v-model="model.email"
             placeholder="email@example.com"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
           />
@@ -154,7 +159,7 @@
           >
           <div class="flex">
             <select
-            v-model="model.value.gender"
+            v-model="model.gender"
               class="rounded-xl border w-full border-gray-200 px-3 py-2"
             >
               <option value="ذكر">ذكر</option>
@@ -170,7 +175,7 @@
           <div class="flex">
             <select
             
-            v-model="model.value.typeOfWork"
+            v-model="model.typeOfWork"
               class="rounded-xl border w-full border-gray-200 px-3 py-2 "
             >
               <option value="صيدليه">صيدليه</option>
@@ -186,7 +191,7 @@
             >الدولة</label
           >
           <select
-          v-model="model.value.country"
+          v-model="model.country"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
           >
             <option value="المملكة العربية السعودية">المملكة العربية السعودية</option>
@@ -200,7 +205,7 @@
             >المحافظه
           </label>
           <select
-          v-model="model.value.govenorty"
+          v-model="model.govenorty"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
           >
             <option>دمشق</option>
@@ -215,7 +220,7 @@
             >الباقه
           </label>
           <select
-          v-model="model.value.tuft"
+          v-model="model.tuft"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
           >
             <option>الباقه الاولي</option>
@@ -230,7 +235,7 @@
             >العنوان</label
           >
           <input
-          v-model="model.value.localtion"
+          v-model="model.localtion"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
             placeholder=" العنوان"
           />
@@ -241,7 +246,7 @@
             >تاريخ الاشتراك
           </label>
           <input
-          v-model="model.value.subscribed_at"
+          v-model="model.subscribed_at"
             type="date"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
             placeholder=" تاريخ  الاشتراك "
@@ -253,7 +258,7 @@
             >تاريخ لانتهاء
           </label>
           <input
-          v-model="model.value.expired_at"
+          v-model="model.expired_at"
             type="date"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
             placeholder=" تاريخ  لانتهاء  "
@@ -266,7 +271,7 @@
             >نوع المنصه
           </label>
           <select
-          v-model="model.value.typeOfStation"
+          v-model="model.typeOfStation"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
           >
             <option>موبايل</option>
@@ -280,7 +285,7 @@
             >عدد الاجهزه</label
           >
           <input
-          v-model="model.value.numberOfDevieces"
+          v-model="model.numberOfDevieces"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
             placeholder=" عدد الاجهزه"
           />
@@ -292,7 +297,7 @@
             >معرف/الوسيط
           </label>
           <input
-          v-model="model.value.identification"
+          v-model="model.identification"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-sky-300 outline-none"
             placeholder="  معرف/الوسيط "
           />
@@ -306,7 +311,7 @@
           <input
             type="date"
             disabled
-            v-model="model.value.created_at"
+            v-model="model.created_at"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 bg-blue-500/50 focus:ring-sky-300 outline-none"
             placeholder=" تاريخ  التسجيل الاول  "
           />
@@ -319,7 +324,7 @@
           </label>
           <input
             disabled
-            v-model="model.value.addedBy"
+            v-model="model.addedBy"
             class="w-full border border-gray-200 rounded-xl px-4 py-2 focus:ring-2 bg-blue-500/50 outline-none"
             placeholder=" اضيف يواسطه  "
           />
@@ -330,15 +335,19 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
+
+
+
+import { ref, watch } from "vue";
 import store from "../store";
 
+// تعريف model كـ ref
 const model = ref({
-  id : "",
+  id: "",
   name: "",
   email: "",
   password: "",
-  phoneNumber:"",
+  phoneNumber: "",
   phoneCode: "",
   gender: "",
   typeOfWork: "",
@@ -352,31 +361,147 @@ const model = ref({
   numberOfDevieces: "",
   identification: "",
   addedBy: "",
-  created_at: ""
+  created_at: "",
+  image: ""
 });
 
-model.value = store.state.currentcustomer || model.value ;
+// watch لنسخ البيانات من الـ store إلى model
+watch(
+  () => store.state.currentcustomer.customer, 
+  (newVal) => {
+    if (newVal) {
+      // نسخ جميع الخصائص من currentcustomer إلى model
+      Object.keys(model.value).forEach(key => {
+        if (newVal[key] !== undefined) {
+          model.value[key] = newVal[key];
+        }
+      });
+    }
+    // console.log('the new value is ', newVal);
+  },
+  { immediate: true } // تشغيل الـ watch فوراً عند تحميل المكون
+);
+// watch(
+//   () => model.value, 
+//   (newVal) => {
+//     if (newVal) {
+//       // نسخ جميع الخصائص من currentcustomer إلى model
+//       Object.keys(store.state.currentcustomer).forEach(key => {
+//         if (newVal[key] !== undefined) {
+//           store.state.currentcustomer[key] = newVal[key];
+//         }
+//       });
+//     }
+//     console.log('the new value is ', newVal);
+//   },
+//   { immediate: true } // تشغيل الـ watch فوراً عند تحميل المكون
+// );
 
 const emit = defineEmits(['saveinfo']);
 
-function savecustomerinfo(){
-  store.commit('updatecustomerdata' , model.value.value  );
-  emit('saveinfo')
+const apiUrl = 'http://localhost:8000';
+
+
+function savecustomerinfo() {
+  store.commit('updatecustomerdata', model.value);
+  emit('saveinfo');
 }
 
-function deletecustomer(){
-  console.log(model.value.value.id)
-  store.dispatch('deletecustomer' , model.value.value.id  );
+function onfilechange(e) {
+  const file = e.target.files[0];
+  const reader = new FileReader();
+  
+  reader.onload = () => {
+    model.value.image = reader.result;
+    model.value.imageurl = reader.result;
+  }
+  
+  reader.readAsDataURL(file);
 }
-function emptymodel(){
-    store.commit('emptycurrentcustomer');
+
+function deletecustomer() {
+  // console.log(model.value.id);
+  store.dispatch('deletecustomer', model.value.id);
 }
-function saveAndGo(){
+
+function emptymodel() {
+  store.commit('emptycurrentcustomer');
+  // إفراغ النموذج المحلي أيضاً
+  Object.keys(model.value).forEach(key => {
+    model.value[key] = "";
+  });
+}
+
+function saveAndGo() {
   savecustomerinfo();
   emptymodel();
 }
 
-model.value = computed(()=>store.state.currentcustomer)
+
+
+// import { computed, ref, watch } from "vue";
+// import store from "../store";
+
+// const model = ref({
+//   id : "",
+//   name: "",
+//   email: "",
+//   password: "",
+//   phoneNumber:"",
+//   phoneCode: "",
+//   gender: "",
+//   typeOfWork: "",
+//   country: "",
+//   govenorty: "",
+//   tuft: "",
+//   localtion: "",
+//   subscribed_at: "",
+//   expired_at: "",
+//   typeOfStation: "",
+//   numberOfDevieces: "",
+//   identification: "",
+//   addedBy: "",
+//   created_at: "",
+//   image : ""
+// });
+
+
+
+
+// const emit = defineEmits(['saveinfo']);
+
+// function savecustomerinfo(){
+//   store.commit('updatecustomerdata' , model.value.value  );
+//   emit('saveinfo')
+// }
+
+// function onfilechange(e){
+//   const file = e.target.files[0];
+
+
+//   const reader = new FileReader();
+  
+//   reader.onload = () => {
+//     model.value.image = reader.result;
+//   }
+  
+//   reader.readAsDataURL(file);
+  
+// }
+
+// function deletecustomer(){
+//   console.log(model.value.value.id)
+//   store.dispatch('deletecustomer' , model.value.value.id  );
+// }
+// function emptymodel(){
+//     store.commit('emptycurrentcustomer');
+// }
+// function saveAndGo(){
+//   savecustomerinfo();
+//   emptymodel();
+// }
+
+// model.value = computed(()=>store.state.currentcustomer)
 
 </script>
 

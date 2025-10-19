@@ -50,6 +50,7 @@
 
 <script setup>
 // import { onMounted } from "vue";
+import { onMounted } from "vue";
 import store from "../store";
 
 const props = defineProps({
@@ -58,14 +59,19 @@ const props = defineProps({
 
 const emit = defineEmits(["userselected"]);
 
+// onMounted(()=>{
+//   getcustomerdata(1)
+// })
+
 function getcustomerdata(e) {
   const selectedcustomer = e.target.value;
-  store.commit("setcustomernotes");
   props.custommers.map((customer) => {
     if (customer.id == selectedcustomer) {
-      store.state.currentcustomer = customer;
+      store.state.currentcustomer.customer = customer;
     }
+
   });
+  // store.commit("setcustomernotes" ,store.state.currentcustomer.notes);
   emit("userselected");
 }
 </script>

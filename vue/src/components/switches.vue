@@ -24,7 +24,7 @@
                 </label>
               </div>
             </div>
-       
+       <!-- {{ localSwitches }} -->
         </div>
       </section>
 </template>
@@ -38,9 +38,19 @@ const emit = defineEmits(['updateswitches']);
 
 let localSwitches = reactive({});
 
-const storeSwitches  = computed(()=> store.state.switchesvalue);
+const storeSwitches  = computed(()=> store.state.currentcustomer.switches);
 
 
+//  watch(
+//   store.state.switchesvalue,
+//   (newVal) => {
+//     Object.keys(localSwitches.value).forEach(key => {
+//         if (newVal[key] !== undefined) {
+//           localSwitches.value[key] = newVal[key];
+//         }
+//       });
+//     }
+// );
  watch(
   storeSwitches,
   (newValue) => {
@@ -54,7 +64,6 @@ function getSwitchValue(key) {
 function setSwitchValue(key, value) {
   localSwitches[key] = value;
   emit('updateswitches' , localSwitches)
-
 }
 
 

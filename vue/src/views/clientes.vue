@@ -43,16 +43,16 @@ function updateswitches(switches){
 }
 
 function savecustomerinfo(){
-  console.log(Store.state.currentcustomer)
+  // console.log(Store.state.currentcustomer)
   Store.dispatch('savecustomerinfo', store.state.currentcustomer);
 }
 
 
 function getuserselectedid(){
-  console.log('clicked')
-  Store.dispatch('getswitchesdvalue' ,store.state.currentcustomer.id );
-  Store.dispatch('getmultistoredata', store.state.currentcustomer.id);
-  Store.dispatch('getbackupdata', store.state.currentcustomer.id);
+  // console.log('clicked')
+  Store.dispatch('getswitchesdvalue' ,store.state.currentcustomer.customer.id );
+  Store.dispatch('getmultistoredata', store.state.currentcustomer.customer.id);
+  Store.dispatch('getbackupdata', store.state.currentcustomer.customer.id);
 
 } 
 

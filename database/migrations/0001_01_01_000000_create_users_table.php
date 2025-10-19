@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->default('');
             $table->string('email')->default('');
-            $table->string('password')->default('');
+            $table->string('password')->default('')->nullable();
             $table->string('phoneNumber')->nullable();
             $table->string('gender')->nullable();
             $table->string('typeOfWork')->nullable();
@@ -30,6 +30,7 @@ return new class extends Migration
             $table->char('identification')->nullable();
             $table->string('addedBy')->nullable();
             $table->string('notes')->nullable();
+            $table->string('image')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

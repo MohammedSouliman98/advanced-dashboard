@@ -22,21 +22,22 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'phone number',
+        'phoneNumber',
         'password',
         'gender',
-        'type of work',
+        'typeOfWork',
         'country',
         'govenorty',
         'tuft',
         'localtion',
         'subscribed_at',
         'expired_at',
-        'type of station',
-        'number of devieces',
+        'typeOfStation',
+        'numberOfDevieces',
         'identification',
-        'added by',
-        'notes'
+        'addedBy',
+        'notes',
+        'image'
     ];
 
     /**

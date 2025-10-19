@@ -2,15 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Models\User;
 use App\Models\permistions;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Requests\userRequest;
 use Illuminate\Routing\Controller;
 use App\Http\Requests\loginRequest;
-use App\Http\Requests\registerRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\registerRequest;
+use App\Http\Resources\userResorce;
+use Illuminate\Database\Eloquent\Model;
 
 class userController extends Controller
 {
@@ -19,11 +24,8 @@ class userController extends Controller
      */
     public function index()
     {
-        $userdata =  User::all();
         
-        return response()->json([
-            'data' => $userdata,
-        ]);
+        return userResorce::collection(User::all());
     }
 
 
@@ -77,15 +79,26 @@ class userController extends Controller
      */
     public function store(Request $request)
     {
+
+        $data = $request->model;
+
+        if (isset($request->model['customer']['image'])) {
+            $imagepath = $this->saveImage($request->model['customer']['image']);
+            $data['image'] = $imagepath;
+        }
+
         $newuser = User::create([
-            ...$request->model,
+            // ...$request->model['customer'],
+            'name' => $request->model['customer']['name'],
+            'email' => $request->model['customer']['email'],
+            'image' =>  $data['image']  ,
             'addedBy' => Auth::user()->name
         ]);
         $userpermission = permistions::create([
             'user_id' => $newuser->id,
         ]);
         return response()->json([
-            'data' => $newuser,
+            'data' => $data['image'],
             'permission' => $userpermission,    
         ]);
         
@@ -110,21 +123,41 @@ class userController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(userRequest $request, string $id)
+    public function update(userRequest $request, string $id )
     {
-        
+        $customerData = $request->model['customer'];
+        $updateData = [];
+
+
         $user = User::find($id);
         $permission = permistions::where('user_id', $id)->first();
+        
+        
+        if(isset($request->model['customer']['image'])){
+            $relativepath = $this->saveImage($request->model['customer']['image']);
+            if($relativepath){
+            if($user->image){
+            $absolutepath = public_path($user->image);
+            File::delete($absolutepath);
+                }
+                $updateData['image'] = $relativepath;
+            }
+        }
+
+        $updateData['phoneNumber'] = $customerData['phoneCode'] . $customerData['phoneNumber'];
+        // unset($customerData['image'], $customerData['phoneNumber']);
+
         $userupdateed = $user->update([
-            ...$request->model,
-            "phoneNumber" => $request->model['phoneCode'] . $request->model['phoneNumber']  ,
+            ...$customerData,
+            ...$updateData
         ]);
+
 
         $permission =  $permission->update($request->model['switches']);
 
         
        return response()->json([
-        'data' => $userupdateed,
+        'data' => $updateData['image'],
         'permission' => $permission
        ])  ;
     }
@@ -139,5 +172,38 @@ class userController extends Controller
         return response()->json([
             'message' => 'User deleted successfully',
         ]);
+    }
+
+    private function saveImage($image)
+    {
+        if (preg_match('/data:image\/(\w+);base64,/', $image, $type)) {
+            $image =  substr($image, strpos($image, ',') + 1);
+            $type = strtolower($type[1]);
+            if (!in_array($type, ['jpg', 'jpeg', 'gif', 'png'])) {
+                throw new Exception('invaled image');
+            }
+            $image = str_replace(" ", '+', $image);
+            $image = base64_decode($image);
+            if ($image === false) {
+                throw new Exception('base64_decode failed');
+            }
+        } 
+        // else {
+        //     throw new Exception('data did not match');
+        // }
+
+        if($type){
+            $dir = "images/";
+            $file = Str::random() . "." . $type;
+            $absolutepath = public_path($dir);
+            $relativepath = $dir . $file;
+
+
+            if (!File::exists($absolutepath)) {
+                File::makeDirectory($absolutepath, 0755, true);
+            }
+            file_put_contents($relativepath, $image);
+            return $relativepath;
+        }
     }
 }

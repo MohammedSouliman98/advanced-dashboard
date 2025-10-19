@@ -6,8 +6,11 @@ const store = createStore({
          data : [ ],
          token : sessionStorage.getItem('TOKEN') || null
       },
-      currentcustomer : {},
-      switchesvalue : [],
+      currentcustomer : {
+         customer : {},
+         notes : {},
+         switches : {},
+      },
       multistoredata : {},
       backupdata : {}
    },
@@ -31,9 +34,9 @@ const store = createStore({
       },
       savecustomerinfo({commit}, model){
          try{
-            if(model.id){
+            if(model.customer.id){
                console.log('put')
-               return axiosClient.put(`/users/${model.id}`, {model}).then((res)=>{
+               return axiosClient.put(`/users/${model.customer.id}`, {model}).then((res)=>{
                   console.log(res.data)
                })
             }else{
@@ -87,7 +90,7 @@ const store = createStore({
          state.users.data = user.data;
       },
       setCustomers :(state, customer)=>{
-         console.log(customer.data)
+         // console.log(customer.data)
          state.users.data = customer.data;
       },
       emptycurrentcustomer : (state )=>{
@@ -95,8 +98,9 @@ const store = createStore({
       },
       setswitchesvalue : (state , switchesvalue)=>{ 
          // console.log(switchesvalue.data[0])
+         // state.currentcustomer.switches = {}
          state.currentcustomer.switches = switchesvalue.data[0];
-         state.switchesvalue = switchesvalue.data[0];
+         console.log(state.currentcustomer.switches)
         },
         setmultistoredata : (state , multistoredata)=>{
          state.multistoredata = multistoredata.data;
@@ -111,7 +115,8 @@ const store = createStore({
          state.currentcustomer.switches = switches;
         },
         updatecustomerdata : (state , customer)=> {
-         state.currentcustomer = customer;
+           state.currentcustomer.customer = customer;
+           console.log(state.currentcustomer)
         }
 
    }

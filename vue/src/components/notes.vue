@@ -11,7 +11,7 @@ import { computed } from 'vue';
 import store from '../store';
 
 
-const notes = computed(()=>store.state.currentcustomer.notes || '')
+const notes = computed(()=>store.state.currentcustomer.customer.notes || '')
 
 
 
