@@ -97,7 +97,7 @@
 import { computed } from 'vue';
 import store from '../store';
 
-const backupdata = computed(()=>store.state.backupdata);
+const backupdata = computed(()=>store.state.currentcustomer.backup);
 
 
 function deletebackupdata(id){

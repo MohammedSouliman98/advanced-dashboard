@@ -1,9 +1,9 @@
 <template>
   <div>
-    <div class="flex justify-between items-center mb-3">
+    <div class="lg:flex justify-between items-center mb-3">
       <span class="font-bold">{{ model.name }}</span>
-      <div class="flex">
-        <button @click="deletecustomer" class="px-6 py-1 mx-1 text-white bg-red-500 rounded-xl">
+      <div class="grid gap-2 grid-cols-2 md:grid-cols-4  lg:grid-cols-5">
+        <button @click="deletecustomer" class="px-6 py-1  text-white bg-red-500 rounded-xl">
           حذف
         </button>
         <button

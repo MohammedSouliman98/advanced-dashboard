@@ -2,6 +2,9 @@
 
 namespace App\Http\Resources;
 
+use App\Models\backup;
+use App\Models\multistore;
+use App\Models\permistions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -35,6 +38,9 @@ class userResorce extends JsonResource
             'expire_at' => $this->expire_at,
             'created_at' => $this->created_at,
             'subscribed_at' => $this->subscribed_at,
+            'backup' => backup::where('user_id' , $this->id)->get(),
+            'multistore' => multistore::where('user_id' , $this->id)->get(),
+            'switches' => permistions::where('user_id' , $this->id)->get(),
         ];
     }
 }

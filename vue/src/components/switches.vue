@@ -38,7 +38,7 @@ const emit = defineEmits(['updateswitches']);
 
 let localSwitches = reactive({});
 
-const storeSwitches  = computed(()=> store.state.currentcustomer.switches);
+const storeSwitches  = computed(()=> store.state.currentcustomer.switches	);
 
 
 //  watch(

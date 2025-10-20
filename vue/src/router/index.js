@@ -8,6 +8,7 @@ const routes = [
   
    {
       path: '/',
+      name: 'Dashboard',
       meta: {requersAuth: true},
       component: ()=> import('../views/clientes.vue'),
       
@@ -35,7 +36,7 @@ const routes = [
 const router = createRouter({
    history : createWebHistory(),
    routes
-})
+}) 
 
 router.beforeEach((to , form, next )=>{
    if(to.meta.requersAuth && !store.state.users.token){

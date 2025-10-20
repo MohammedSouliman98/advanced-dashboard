@@ -24,7 +24,6 @@ class userController extends Controller
      */
     public function index()
     {
-        
         return userResorce::collection(User::all());
     }
 
@@ -85,6 +84,8 @@ class userController extends Controller
         if (isset($request->model['customer']['image'])) {
             $imagepath = $this->saveImage($request->model['customer']['image']);
             $data['image'] = $imagepath;
+        }else{
+            $data['image'] = '';
         }
 
         $newuser = User::create([
@@ -142,6 +143,8 @@ class userController extends Controller
                 }
                 $updateData['image'] = $relativepath;
             }
+        }else{
+            $data['image'] = '';
         }
 
         $updateData['phoneNumber'] = $customerData['phoneCode'] . $customerData['phoneNumber'];
@@ -157,7 +160,7 @@ class userController extends Controller
 
         
        return response()->json([
-        'data' => $updateData['image'],
+        'data' => $userupdateed,
         'permission' => $permission
        ])  ;
     }

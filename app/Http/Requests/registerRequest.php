@@ -22,9 +22,9 @@ class registerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|min:10',
+            'name' => 'required|min:2',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',  
+            'password' => 'required|string|min:2|confirmed',  
         ];
     }
 }

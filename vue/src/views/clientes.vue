@@ -1,17 +1,18 @@
 <template>
 <!-- المحتوى الرئيسي -->
-<main class="flex-1 p-6 lg:pl-12 lg:pr-80">
+<main class="w-[100%]  flex ">
 
-<div class="flex flex-col">
-  <!-- <button @click="console.log(custommers)">lsdjflskd</button> -->
-  <ListCustomers @userselected="getuserselectedid" :custommers ="custommers" />
-  <CustomerForm @saveinfo="savecustomerinfo" :custommers="custommers" />
-  <switches @updateswitches="updateswitches"/>
-  <notes @notes="noteschange"/>
-  <multistore/>
-  <backup/> 
-</div>
-<sidbar />
+  <sidbar />
+
+  <div class="  md:w-full flex flex-col pr-3">
+    <!-- <button @click="console.log(custommers)">lsdjflskd</button> -->
+    <ListCustomers @userselected="getuserselectedid" :custommers ="custommers" />
+    <CustomerForm @saveinfo="savecustomerinfo" :custommers="custommers" />
+    <switches @updateswitches="updateswitches"/>
+    <notes @notes="noteschange"/>
+    <multistore/>
+    <backup/> 
+  </div>
 
 </main>
 </template>
@@ -50,7 +51,11 @@ function savecustomerinfo(){
 
 function getuserselectedid(){
   // console.log('clicked')
-  Store.dispatch('getswitchesdvalue' ,store.state.currentcustomer.customer.id );
+// store.commit('setswitchesvalue' , store.state.currentcustomer.switches);
+// // store.commit('setswitchesvalue' , store.state.currentcustomer.switches);
+// // store.commit('setswitchesvalue' , store.state.currentcustomer.switches);
+
+Store.dispatch('getswitchesdvalue' ,store.state.currentcustomer.customer.id );
   Store.dispatch('getmultistoredata', store.state.currentcustomer.customer.id);
   Store.dispatch('getbackupdata', store.state.currentcustomer.customer.id);
 

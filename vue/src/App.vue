@@ -1,8 +1,8 @@
 <script setup>
 
-import clientes from "./views/clientes.vue";
+// import clientes from "./views/clientes.vue";
 
-import Login from "./views/Login.vue";
+// import Login from "./views/Login.vue";
 </script>
 
 <template >

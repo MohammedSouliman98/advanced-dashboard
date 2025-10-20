@@ -10,6 +10,8 @@ const store = createStore({
          customer : {},
          notes : {},
          switches : {},
+         multistore : {},
+         backup : {}
       },
       multistoredata : {},
       backupdata : {}
