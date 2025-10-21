@@ -86,7 +86,7 @@
 import { computed } from 'vue';
 import store from '../store';
 
-const multistore = computed(()=>store.state.currentcustomer.multistore);
+const multistore = computed(()=>store.state.multistoredata);
 
 
 function deletestore(id){
